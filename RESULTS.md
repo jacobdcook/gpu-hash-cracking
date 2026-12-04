@@ -10,11 +10,15 @@ Generated from `results/lab.potfile`. Synthetic hashes, no real creds.
 | 100 | SHA1 | 46.2 GH/s |
 | 1000 | NTLM | 249.3 GH/s |
 | 1400 | SHA-256 | 20.7 GH/s |
-| 3200 | bcrypt (cost 12) | 211.7 kH/s |
+| 3200 | bcrypt (cost 5, hashcat -b default) | 211.7 kH/s |
+| 3200 | bcrypt (cost 12, as used in hashes/bcrypt.txt) | ~1.9 kH/s |
 | 13100 | Kerberoast (TGS-REP) | 3.24 GH/s |
 | 18200 | AS-REP | 3.34 GH/s |
 
-NTLM is ~1.18 million times faster to attack than bcrypt on the same GPU.
+At matching cost, NTLM is on the order of 130 million times faster to attack
+than bcrypt cost 12 (249.3 GH/s vs ~1.9 kH/s) on the same GPU. The earlier
+"1.18 million" figure compared NTLM against hashcat's default cost-5 bcrypt
+benchmark (211.7 kH/s), not the cost-12 hashes actually used here.
 
 ## Per-user outcome (NTLM)
 

@@ -6,3 +6,9 @@ wordlists/*.txt
 *.restore
 .hashcat/
 __pycache__/
+
+# Local-only working docs — contain real names / absolute home paths, never publish
+docs/2026-11-01-project-plan.md
+docs/bounded-audit-2026-11-04.md
+docs/password-audit-desk-spec-2026-11-04.md
+results/runs/
