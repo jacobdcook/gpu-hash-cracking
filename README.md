@@ -63,9 +63,9 @@ Full table and per-user outcome in [RESULTS.md](RESULTS.md). Headline on an RTX 
 
 | Hash | hashcat speed | Cracked (12 synthetic users) |
 |---|---|---|
-| NTLM | 268 GH/s | 9/12 (dictionary + rules + mask) |
-| MD5 | 155 GH/s | 6/12 (dictionary + rules) |
-| SHA-256 | 20.6 GH/s | 6/12 (dictionary + rules) |
+| NTLM | 268 GH/s | 9/12 (dictionary + rules) |
+| MD5 | 155 GH/s | 9/12 (dictionary + rules) |
+| SHA-256 | 20.6 GH/s | 9/12 (dictionary + rules) |
 | bcrypt (cost 12) | ~1.9 kH/s | 3/12 (dictionary only — slow hash) |
 
 NTLM is about **140 million** times faster to attack than bcrypt (cost 12) on
