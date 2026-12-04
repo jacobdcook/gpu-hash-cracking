@@ -24,17 +24,17 @@ figure compared NTLM against hashcat's default cost-5 bcrypt benchmark
 
 | User | Password strength | Cracked? | Method |
 |---|---|---|---|
-| Administrator | `P@ssw0rd` | yes | rules (best64/dive) |
+| Administrator | `P@ssw0rd` | yes | dictionary (rockyou) |
 | jsmith | `password1` | yes | dictionary (rockyou) |
-| mjones | `Summer2024!` | yes | mask (?u?l..+year) |
-| rpatel | `Welcome123` | yes | rules (best64/dive) |
-| klee | `Falcons2023` | yes | mask (?u?l..+year) |
-| dgarcia | `Spring2024` | yes | mask (?u?l..+year) |
-| twilson | `Letmein!1` | yes | rules (best64/dive) |
+| mjones | `Summer2024!` | yes | rules (dive) |
+| rpatel | `Welcome123` | yes | dictionary (rockyou) |
+| klee | `Falcons2023` | yes | rules (dive) |
+| dgarcia | `Spring2024` | yes | rules (dive) |
+| twilson | `Letmein!1` | yes | rules (best66) |
 | svc_sql | `Sql$erv1ce` | **no** | — (survived) |
 | svc_backup | `Backup2024#` | **no** | — (survived) |
 | bchen | `qwertyuiop` | yes | dictionary (rockyou) |
-| afoster | `Monkey123!` | yes | rules (best64/dive) |
+| afoster | `Monkey123!` | yes | rules (best66) |
 | ghall | `7Kp!vQ2z@Lm9xRt` | **no** | — (survived) |
 
 **NTLM: 9/12 cracked.**
@@ -42,7 +42,7 @@ figure compared NTLM against hashcat's default cost-5 bcrypt benchmark
 ## The lesson
 
 - Dictionary alone catches the laziest passwords.
-- Rules (best64, dive) catch simple mangles: capitalization, a trailing digit, leetspeak.
-- Masks catch *structured* passwords once you guess the structure (Season+Year+symbol is the classic corporate pattern).
+- Rules (best66, then dive) catch simple mangles and, with a big set like dive, the Season+Year shape itself.
+- Masks target a *known structure* (Season+Year+symbol), but here they added nothing the dive rules had not already caught.
 - What survived: a service account with mixed symbols and a 15-char random password. Length + randomness beats the GPU.
 - bcrypt survived almost everything **at the same wordlist** purely because it is slow. Algorithm choice is a control.

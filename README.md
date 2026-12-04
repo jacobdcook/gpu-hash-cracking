@@ -75,12 +75,16 @@ against hashcat's default cost-5 bcrypt benchmark, not cost 12.)
 
 ## The attack progression (and its ceiling)
 
-1. **Dictionary** (`-a 0` rockyou): catches reused and leaked passwords.
-2. **Rules** (`-r best64`, `-r dive`): mangles each word — capitalize, append a
-   digit, leetspeak. Catches `Monkey123!`, `Welcome123`, `Letmein!1`.
-3. **Mask** (`-a 3 ?u?l?l?l?l?l2024!`): brute-forces a *known structure*. This
-   is what cracks `Summer2024!`, `Spring2024`, `Falcons2023` — the Season+Year
-   pattern that dominates corporate password resets.
+1. **Dictionary** (`-a 0` rockyou): catches reused and leaked passwords as-is —
+   `P@ssw0rd`, `password1`, `Welcome123`, `qwertyuiop`.
+2. **Rules** (`-r best66`, then `-r dive`): mangles each word — capitalize,
+   append a digit, leetspeak. `best66` catches `Letmein!1` and `Monkey123!`; the
+   larger `dive` set reaches the Season+Year shape and catches `Summer2024!`,
+   `Falcons2023` and `Spring2024`.
+3. **Mask** (`-a 3 ?u?l?l?l?l?l2024!`): brute-forces a *known structure*. Here it
+   added nothing new — `dive` had already mangled wordlist words into the
+   Season+Year shape. That is the lesson: a big rule set reaches patterns you
+   would otherwise hand-write a mask for.
 4. **Ceiling**: a 15-char random password and a symbol-heavy service account
    survived everything. Length and randomness win. bcrypt survived the same
    wordlist that fell instantly as NTLM, purely because it is slow.

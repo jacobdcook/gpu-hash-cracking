@@ -3,7 +3,7 @@
 # Usage: kerberos_crack.sh <asrep|tgs> <hashfile>
 set -euo pipefail
 WL="${WL:-wordlists/rockyou.txt}"
-RULES="${RULES:-/usr/share/hashcat/rules/best64.rule}"
+RULES="${RULES:-/usr/share/hashcat/rules/best66.rule}"
 case "${1:-}" in
   asrep) MODE=18200 ;;   # AS-REP roast
   tgs)   MODE=13100 ;;   # Kerberoast TGS-REP

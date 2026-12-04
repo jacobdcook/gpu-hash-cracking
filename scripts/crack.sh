@@ -20,8 +20,8 @@ for pair in "1000 hashes/raw_ntlm.txt" "0 hashes/md5.txt" "1400 hashes/sha256.tx
   "$HASHCAT" -m "$1" -a 0 -O --potfile-path "$POT" "$2" "$WL" >/dev/null 2>&1 || true
 done
 
-echo "== Stage 2: rules (best64, then dive) =="
-for rule in best64.rule dive.rule; do
+echo "== Stage 2: rules (best66, then dive) =="
+for rule in best66.rule dive.rule; do
   [ -f "$RULES_DIR/$rule" ] || continue
   for pair in "1000 hashes/raw_ntlm.txt" "0 hashes/md5.txt" "1400 hashes/sha256.txt"; do
     set -- $pair
