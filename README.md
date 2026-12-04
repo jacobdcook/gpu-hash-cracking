@@ -4,7 +4,7 @@
 > bcrypt at 211 kH/s and claimed NTLM was "~1.18 million times" faster. That
 > 211 kH/s is hashcat's *default* bcrypt benchmark, which runs at cost 5 — not
 > the cost-12 hashes used here. Measured at cost 12, bcrypt is ~1.9 kH/s, so
-> NTLM is on the order of 130 million times faster. The numbers below are
+> NTLM is about 140 million times faster. The numbers below are
 > corrected. The companion AD lab is described as the intended attack chain,
 > not a claim that a full end-to-end AD compromise was executed in this repo.
 
@@ -29,8 +29,8 @@ defender's side.
 
 ## Hardware
 
-- GPU: NVIDIA RTX 4090 (24 GB), driver 580, CUDA 13.0
-- hashcat v6.2.6, CUDA backend
+- GPU: NVIDIA RTX 4090 (24 GB), driver 580
+- hashcat 8.0.0, optimized kernels (`-O`), CUDA backend; speeds measured 2026-12-02 on an idle GPU
 
 ## Layout
 
@@ -63,15 +63,15 @@ Full table and per-user outcome in [RESULTS.md](RESULTS.md). Headline on an RTX 
 
 | Hash | hashcat speed | Cracked (12 synthetic users) |
 |---|---|---|
-| NTLM | 249 GH/s | 9/12 (dictionary + rules + mask) |
-| MD5 | 148 GH/s | 6/12 (dictionary + rules) |
-| SHA-256 | 20.7 GH/s | 6/12 (dictionary + rules) |
+| NTLM | 268 GH/s | 9/12 (dictionary + rules + mask) |
+| MD5 | 155 GH/s | 6/12 (dictionary + rules) |
+| SHA-256 | 20.6 GH/s | 6/12 (dictionary + rules) |
 | bcrypt (cost 12) | ~1.9 kH/s | 3/12 (dictionary only — slow hash) |
 
-NTLM is on the order of **130 million** times faster to attack than bcrypt
-(cost 12) on the same card — 249 GH/s versus ~1.9 kH/s. That single ratio is
-the argument for slow, salted password hashing. (The old "1.18 million" figure
-compared NTLM against hashcat's default cost-5 bcrypt benchmark, not cost 12.)
+NTLM is about **140 million** times faster to attack than bcrypt (cost 12) on
+the same card — 268 GH/s versus ~1.9 kH/s. That single ratio is the argument
+for slow, salted password hashing. (The old "1.18 million" figure compared NTLM
+against hashcat's default cost-5 bcrypt benchmark, not cost 12.)
 
 ## The attack progression (and its ceiling)
 

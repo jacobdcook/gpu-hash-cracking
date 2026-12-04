@@ -22,7 +22,7 @@ through rockyou in someone's basement. So defense splits in two:
 | `Summer2024!`, `Spring2024` fell to a mask | Ban the Season+Year pattern; enforce length over complexity (14+ char passphrases). A longer password beats a complex short one against masks. |
 | `password1`, `qwertyuiop` fell instantly | Block known-breached passwords (e.g. HaveIBeenPwned password API / AD password filter). |
 | Service accounts `svc_sql`, `svc_backup` survived this run, but short service-account passwords are a standing risk | Use Group Managed Service Accounts (gMSA) — 120-char random password, auto-rotated, nothing to crack. |
-| NTLM is ~130M× faster to attack than bcrypt (cost 12) | Retire NTLM where possible; for apps, hash with bcrypt/scrypt/argon2id, never raw MD5/SHA. |
+| NTLM is ~140M× faster to attack than bcrypt (cost 12) | Retire NTLM where possible; for apps, hash with bcrypt/scrypt/argon2id, never raw MD5/SHA. |
 | 15-char random password survived everything | This is the goal state. Password managers make it the default. |
 
 ## Detection (maps to the ad-attack-lab Wazuh/Sigma rules)
